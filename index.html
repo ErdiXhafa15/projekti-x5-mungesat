@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evidenca e mungesave</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="head">
+    <div class="brand"><span class="logo" aria-hidden="true">EM</span><div><h1>Evidenca e mungesave</h1><p>Regjistri shkollor · X-5</p></div></div>
+    <nav aria-label="Navigimi"><a href="#pasqyra">Pasqyra</a><a href="#regjistri">Regjistri</a><a href="#formulari">Shto mungesë</a></nav>
+  </div>
+</header>
+<main>
+  <section class="intro" id="pasqyra"><div><h2>Pasqyra e mungesave</h2><p>Regjistro dhe menaxho mungesat e nxënësve.</p></div><a class="button" href="#formulari">+ Shto mungesë</a></section>
+  <section class="stats" aria-label="Statistikat">
+    <article class="stat total-card"><span class="stat-icon" aria-hidden="true">≡</span><p>Gjithsej mungesa</p><strong id="total">0</strong></article>
+    <article class="stat justified-card"><span class="stat-icon" aria-hidden="true">✓</span><p>Të arsyetuara</p><strong id="justified">0</strong></article>
+    <article class="stat unjustified-card"><span class="stat-icon" aria-hidden="true">!</span><p>Të paarsyetuara</p><strong id="unjustified">0</strong></article>
+  </section>
+  <div class="layout">
+    <section class="panel records" id="regjistri" aria-labelledby="list-title">
+      <h2 id="list-title">Regjistri</h2>
+      <div class="filters"><label>Kërko nxënësin<input id="search" type="search" placeholder="Emri i nxënësit"></label><label>Statusi<select id="filter"><option value="">Të gjitha</option><option value="arsyetuar">E arsyetuar</option><option value="paarsyetuar">E paarsyetuar</option></select></label></div>
+      <p id="count" class="muted" aria-live="polite"></p>
+      <div class="table-wrap"><table><thead><tr><th>Nxënësi / Klasa</th><th>Lënda / Data</th><th>Ora</th><th>Statusi</th><th>Veprime</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <p id="empty" hidden>Nuk ka mungesa që përputhen me kërkimin.</p>
+    </section>
+    <section class="panel form-panel" id="formulari" aria-labelledby="form-title">
+      <h2 id="form-title">Shto mungesë</h2>
+      <form id="absence-form" novalidate>
+        <label for="student">Nxënësi</label><select id="student" required><option value="">Zgjidh nxënësin</option></select>
+        <label for="subject">Lënda</label><select id="subject" required><option value="">Zgjidh lëndën</option></select>
+        <label for="date">Data</label><input id="date" type="date" required>
+        <label for="period">Ora mësimore (1–8)</label><input id="period" type="number" min="1" max="8" step="1" required placeholder="p.sh. 3">
+        <label for="status">Statusi</label><select id="status" required><option value="paarsyetuar">E paarsyetuar</option><option value="arsyetuar">E arsyetuar</option></select>
+        <p id="message" role="alert"></p>
+        <button id="submit" type="submit">Ruaj mungesën</button>
+        <button id="cancel" type="button" class="secondary" hidden>Anulo ndryshimin</button>
+      </form>
+    </section>
+  </div>
+  <p id="notice" aria-live="polite"></p>
+</main>
+<footer>Projekt shkollor X-5 · Të gjitha të dhënat janë fiktive.</footer>
+</body>
+</html>
