@@ -1,0 +1,5 @@
+digraph F {
+ graph [bgcolor=white,pad=.3]; node [fontname="DejaVu Sans",style=filled,fillcolor="#edf5f2",color="#176c59"]; edge [fontname="DejaVu Sans"];
+ start [shape=oval,label="Fillo"]; valid [shape=diamond,label="Fushat dhe ora\ntë vlefshme?"]; loop [shape=diamond,label="Ka rekord tjetër\npër kontroll?"]; duplicate [shape=diamond,label="I njëjti nxënës, datë, orë\ndhe ID tjetër?"]; next [shape=box,label="Kalo te rekordi tjetër"]; error [shape=box,label="Shfaq gabim",fillcolor="#ffece2"]; good [shape=box,label="Ruaj mungesën"]; end [shape=oval,label="Fund"];
+ start -> valid; valid -> error [label="Jo"]; valid -> loop [label="Po"]; loop -> duplicate [label="Po"]; loop -> good [label="Jo"]; duplicate -> error [label="Po"]; duplicate -> next [label="Jo"]; next -> loop; good -> end; error -> end;
+}
