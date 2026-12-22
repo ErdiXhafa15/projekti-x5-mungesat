@@ -1,4 +1,0 @@
-digraph A {
- rankdir=TB; graph [bgcolor=white,pad=.3]; node [shape=box,style="rounded,filled",fillcolor="#edf5f2",fontname="DejaVu Sans",color="#176c59"]; edge [fontname="DejaVu Sans"];
- user [label="Mësimdhënësi"]; front [label="Frontend: HTML / CSS / JavaScript"]; local [label="localStorage\nRuajtja aktuale"]; backend [label="Backend (i planifikuar)\nAPI / validim",style="rounded,dashed"]; db [label="MySQL (model SQL)",style="rounded,dashed"]; user -> front; front -> local [dir=both]; front -> backend [style=dashed,label="version i ardhshëm"]; backend -> db [style=dashed,dir=both];
-}
